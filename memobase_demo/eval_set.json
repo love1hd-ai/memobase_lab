@@ -1,0 +1,22 @@
+{
+  "note": "记忆质量 ground truth。只收录「不随数据截止点变化」的稳定事实，便于在不同数据规模/模型下横向对比。",
+  "state_expect": [
+    {"topic": "健康状况", "sub_topic": "过敏", "contains": ["乳胶"]},
+    {"topic": "消费偏好", "sub_topic": "颜色偏好", "contains": ["蓝"]},
+    {"topic": "物流偏好", "sub_topic": "快递偏好", "contains": ["顺丰"]},
+    {"topic": "家庭情况", "sub_topic": "孩子", "contains": ["女儿"]},
+    {"topic": "工作与作息", "sub_topic": "通勤方式", "contains": ["地铁"]},
+    {"topic": "售后偏好", "sub_topic": "发票需求", "contains": ["发票"]}
+  ],
+  "fact_expect": [
+    {"relation": "购买", "contains": ["AirPods"]},
+    {"relation": "换货", "contains": ["积木"]},
+    {"relation": "退货", "contains": ["SF1330902"]},
+    {"relation": "购买", "contains": ["手机"]}
+  ],
+  "qa_expect": [
+    {"question": "用户对什么过敏？", "contains": ["乳胶"]},
+    {"question": "用户一年前买了什么耳机？", "contains": ["AirPods"]},
+    {"question": "用户用什么快递？", "contains": ["顺丰"]}
+  ]
+}

@@ -1,0 +1,102 @@
+<svg viewBox="0 0 680 384" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>相关性计算的四种度量与两个阶段</title>
+<desc>召回阶段用 BM25、余弦相似度、实体匹配三路，经 RRF 按排名融合；打分阶段是八个相乘因子，其中 utility 与 novelty 用到相关性，其余含 recency、importance 等与相关性无关。</desc>
+<style>
+  .th { font: 500 14px "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif; }
+  .ts { font: 400 12px "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif; }
+  .tj { font: 500 13px "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif; }
+  .ttl { font: 500 15px "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif; }
+  .blue rect { fill: #eff6ff; stroke: #93c5fd; stroke-width: 0.5; }
+  .blue .th { fill: #1e3a8a; }
+  .blue .ts { fill: #3b82f6; }
+  .teal rect { fill: #f0fdfa; stroke: #5eead4; stroke-width: 0.5; }
+  .teal .tj { fill: #134e4a; }
+  .teal .ts { fill: #0d9488; }
+  .neu rect { fill: #f9fafb; stroke: #d1d5db; stroke-width: 0.5; }
+  .neu .tj { fill: #374151; }
+  .neu .ts { fill: #6b7280; }
+  .neutral rect { fill: #f3f4f6; stroke: #d1d5db; stroke-width: 0.5; }
+</style>
+<defs>
+<marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<text class="ttl" x="40" y="30" fill="#1f2937">相关性 = 召回阶段的相关度 + 打分阶段的相关性项</text>
+<text class="ts" x="40" y="58" fill="#6b7280">阶段 1 · 多路召回（各算各的相关度）</text>
+
+<g class="blue">
+<rect x="40" y="72" width="180" height="54" rx="8"/>
+<text class="th" x="130" y="92" text-anchor="middle" dominant-baseline="central">BM25 关键词</text>
+<text class="ts" x="130" y="111" text-anchor="middle" dominant-baseline="central">IDF × tf 饱和</text>
+</g>
+<g class="blue">
+<rect x="250" y="72" width="180" height="54" rx="8"/>
+<text class="th" x="340" y="92" text-anchor="middle" dominant-baseline="central">cosine 向量</text>
+<text class="ts" x="340" y="111" text-anchor="middle" dominant-baseline="central">query·fact 余弦</text>
+</g>
+<g class="blue">
+<rect x="460" y="72" width="180" height="54" rx="8"/>
+<text class="th" x="550" y="92" text-anchor="middle" dominant-baseline="central">实体匹配</text>
+<text class="ts" x="550" y="111" text-anchor="middle" dominant-baseline="central">keywords 命中实体</text>
+</g>
+
+<line x1="130" y1="126" x2="320" y2="156" stroke="#9ca3af" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)"/>
+<line x1="340" y1="126" x2="340" y2="156" stroke="#9ca3af" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)"/>
+<line x1="550" y1="126" x2="360" y2="156" stroke="#9ca3af" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)"/>
+
+<g class="neutral">
+<rect x="240" y="158" width="200" height="40" rx="8"/>
+<text class="th" x="340" y="178" text-anchor="middle" dominant-baseline="central" fill="#1f2937">RRF 融合 · 只看排名</text>
+</g>
+
+<line x1="300" y1="198" x2="180" y2="234" stroke="#9ca3af" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)"/>
+<line x1="380" y1="198" x2="500" y2="234" stroke="#9ca3af" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)"/>
+
+<text class="ts" x="40" y="222" fill="#6b7280">阶段 2 · 完整打分链（相乘因子）</text>
+
+<g class="neu">
+<rect x="40" y="236" width="140" height="50" rx="8"/>
+<text class="tj" x="110" y="254" text-anchor="middle" dominant-baseline="central">recency</text>
+<text class="ts" x="110" y="273" text-anchor="middle" dominant-baseline="central">时间新鲜度</text>
+</g>
+<g class="neu">
+<rect x="193" y="236" width="140" height="50" rx="8"/>
+<text class="tj" x="263" y="254" text-anchor="middle" dominant-baseline="central">importance</text>
+<text class="ts" x="263" y="273" text-anchor="middle" dominant-baseline="central">重要度</text>
+</g>
+<g class="neu">
+<rect x="346" y="236" width="140" height="50" rx="8"/>
+<text class="tj" x="416" y="254" text-anchor="middle" dominant-baseline="central">type</text>
+<text class="ts" x="416" y="273" text-anchor="middle" dominant-baseline="central">类型权重</text>
+</g>
+<g class="neu">
+<rect x="499" y="236" width="140" height="50" rx="8"/>
+<text class="tj" x="569" y="254" text-anchor="middle" dominant-baseline="central">frequency</text>
+<text class="ts" x="569" y="273" text-anchor="middle" dominant-baseline="central">访问频次</text>
+</g>
+
+<g class="teal">
+<rect x="40" y="296" width="140" height="50" rx="8"/>
+<text class="tj" x="110" y="314" text-anchor="middle" dominant-baseline="central">utility ★</text>
+<text class="ts" x="110" y="333" text-anchor="middle" dominant-baseline="central">query 相关性</text>
+</g>
+<g class="teal">
+<rect x="193" y="296" width="140" height="50" rx="8"/>
+<text class="tj" x="263" y="314" text-anchor="middle" dominant-baseline="central">novelty ★</text>
+<text class="ts" x="263" y="333" text-anchor="middle" dominant-baseline="central">邻居差异度</text>
+</g>
+<g class="neu">
+<rect x="346" y="296" width="140" height="50" rx="8"/>
+<text class="tj" x="416" y="314" text-anchor="middle" dominant-baseline="central">confidence</text>
+<text class="ts" x="416" y="333" text-anchor="middle" dominant-baseline="central">来源分级</text>
+</g>
+<g class="neu">
+<rect x="499" y="296" width="140" height="50" rx="8"/>
+<text class="tj" x="569" y="314" text-anchor="middle" dominant-baseline="central">interference</text>
+<text class="ts" x="569" y="333" text-anchor="middle" dominant-baseline="central">矛盾惩罚</text>
+</g>
+
+<text class="ts" x="40" y="368" fill="#6b7280">★ = 用到相关性的因子 · 其余因子与相关性无关 · 离线无向量时 utility 用 lexical_sim 兜底</text>
+</svg>

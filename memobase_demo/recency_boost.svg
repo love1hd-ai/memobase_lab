@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title>recency boost 时间衰减曲线</title>
+  <desc>横轴为距今天数，纵轴为 recency boost 因子，曲线从 1.0 平滑下降到约 0.909 的渐近线，老记忆不会被压到零。</desc>
+  <rect width="680" height="360" fill="#ffffff"/>
+  <line x1="60" y1="310" x2="640" y2="310" stroke="#d1d5db" stroke-width="1"/>
+  <line x1="60" y1="30" x2="60" y2="310" stroke="#d1d5db" stroke-width="1"/>
+  <line x1="60" y1="170" x2="640" y2="170" stroke="#e5e7eb" stroke-width="0.5" stroke-dasharray="3 4"/>
+  <line x1="60" y1="284.5" x2="640" y2="284.5" stroke="#9ca3af" stroke-width="1" stroke-dasharray="5 5"/>
+  <text x="52" y="34" fill="#6b7280" font-size="12" text-anchor="end">1.00</text>
+  <text x="52" y="174" fill="#6b7280" font-size="12" text-anchor="end">0.95</text>
+  <text x="52" y="288" fill="#6b7280" font-size="12" text-anchor="end">0.909</text>
+  <text x="60" y="328" fill="#6b7280" font-size="12" text-anchor="middle">0 天</text>
+  <text x="157" y="328" fill="#6b7280" font-size="12" text-anchor="middle">90</text>
+  <text x="253" y="328" fill="#6b7280" font-size="12" text-anchor="middle">180</text>
+  <text x="452" y="328" fill="#6b7280" font-size="12" text-anchor="middle">365</text>
+  <text x="640" y="328" fill="#6b7280" font-size="12" text-anchor="middle">540</text>
+  <text x="620" y="278" fill="#6b7280" font-size="12" text-anchor="end">下限 0.909</text>
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="60,30 92,82 108,105 124,124 157,157 205,195 253,221 302,240 350,253 398,262 452,269 543,277 640,281"/>
+  <circle cx="60" cy="30" r="4" fill="#2563eb"/>
+  <circle cx="157" cy="157" r="4" fill="#2563eb"/>
+  <circle cx="452" cy="269" r="4" fill="#2563eb"/>
+  <text x="70" y="24" fill="#111827" font-size="12">今天 = 1.0</text>
+  <text x="165" y="140" fill="#111827" font-size="12">90 天 ≈ 0.95</text>
+  <text x="460" y="252" fill="#111827" font-size="12">一年 ≈ 0.91</text>
+</svg>

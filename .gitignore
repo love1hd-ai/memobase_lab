@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 数据库与运行产物（二进制、易变；备份目录靠本地保留）
+*.db
+*.dump
+*.sqlite
+*.sqlite3
+buffers.json
+memobase_plus/output/backup_*/
