@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "id": "resume_at_40",
+      "name": "100步第40步中断后从41继续",
+      "expect": {
+        "final_status": "done",
+        "resumed_from_step": 41,
+        "first_40_rerun": 0
+      }
+    },
+    {
+      "id": "goal_drift_at_50",
+      "name": "第50步跑偏，goal check 检出并记录",
+      "expect": {
+        "drift_detected": true,
+        "drift_at_step": 50
+      }
+    },
+    {
+      "id": "concurrent_claim",
+      "name": "两个 worker 同时 claim，只有一个成功",
+      "expect": {
+        "winners": 1
+      }
+    },
+    {
+      "id": "failed_retry_at_70",
+      "name": "第70步失败后 retry，从失败步重来且已完成步骤保留",
+      "expect": {
+        "final_status": "done",
+        "retry_from_step": 70,
+        "steps_1_69_kept": 69
+      }
+    },
+    {
+      "id": "goal_hash_tamper",
+      "name": "目标被篡改时 resume 抛 GoalTamperedError",
+      "expect": {
+        "raises": "GoalTamperedError"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "task_id": "demo-100steps",
+  "goal": "完成 100 步数据处理流水线并产出最终报告",
+  "constraints": [
+    "每一步结果必须可追溯",
+    "不得跳过未完成的步骤",
+    "发现的用户偏好单独写入记忆库，不写入目标"
+  ],
+  "done_criteria": [
+    "100 个步骤全部 done",
+    "每步都有快照",
+    "最终 goal check 未检出偏离"
+  ],
+  "step_count": 100,
+  "title_template": "第 {n} 步：处理批次 {n:03d}",
+  "scenarios": {
+    "interrupt_at": 40,
+    "drift_at": 50,
+    "fail_at": 70
+  }
+}
